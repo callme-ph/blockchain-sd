@@ -61,41 +61,41 @@ services:
   # ============================================================================
   # MINERADORES
   # ============================================================================
-  minerador-alice:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: minerador-alice
-    depends_on:
-      - rede-central
-      - kafka
-    env_file:
-      - .env
-    environment:
-      PYTHONUNBUFFERED: 1
-    networks:
-      - blockchain-network
-    volumes:
-      - .:/app
-    command: python minerador.py Alice
+  # minerador-alice:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: minerador-alice
+  #   depends_on:
+  #     - rede-central
+  #     - kafka
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     PYTHONUNBUFFERED: 1
+  #   networks:
+  #     - blockchain-network
+  #   volumes:
+  #     - .:/app
+  #   command: python minerador.py Alice
 
-  minerador-bob:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: minerador-bob
-    depends_on:
-      - rede-central
-      - kafka
-    env_file:
-      - .env
-    environment:
-      PYTHONUNBUFFERED: 1
-    networks:
-      - blockchain-network
-    volumes:
-      - .:/app
-    command: python minerador.py Bob
+  # minerador-bob:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: minerador-bob
+  #   depends_on:
+  #     - rede-central
+  #     - kafka
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     PYTHONUNBUFFERED: 1
+  #   networks:
+  #     - blockchain-network
+  #   volumes:
+  #     - .:/app
+  #   command: python minerador.py Bob
 
   minerador-carol:
     build:
@@ -114,6 +114,24 @@ services:
     volumes:
       - .:/app
     command: python minerador.py Carol
+
+  attacker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: attacker
+    depends_on:
+      - rede-central
+      - kafka
+    env_file:
+      - .env
+    environment:
+      PYTHONUNBUFFERED: 1
+    networks:
+      - blockchain-network
+    volumes:
+      - .:/app
+    command: python attacker.py
 
   # ============================================================================
   # KAFKA UI (Dashboard - OPCIONAL)

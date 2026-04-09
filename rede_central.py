@@ -111,7 +111,8 @@ def receber_bloco():
         bloco.timestamp = bloco_dict['timestamp']
         
         with trava:
-            if blockchain.adicionar_bloco(bloco):
+            tentativa = blockchain.adicionar_bloco(bloco)
+            if tentativa :
                 # Remove transações do mempool
                 for tx in bloco.transacoes:
                     mempool[:] = [m for m in mempool if m.id != tx.id]
@@ -128,7 +129,7 @@ def receber_bloco():
                 
                 return jsonify({'aceito': True, 'mensagem': f'Bloco #{bloco.index} aceito'}), 200
             else:
-                return jsonify({'aceito': False, 'mensagem': 'Bloco inválido'}), 400
+                return jsonify({'aceito': False, 'mensagem': "Bloco inválido"}), 400
     
     except Exception as e:
         return jsonify({'aceito': False, 'mensagem': str(e)}), 400

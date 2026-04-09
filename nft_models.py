@@ -94,13 +94,24 @@ class Blockchain:
     def adicionar_bloco(self, bloco: Bloco) -> bool:
         """Valida e adiciona bloco à cadeia"""
         ultimo = self.cadeia[-1]
-        
+
+        # print("Validando bloco para adicionar a blockchain")
+        # print("Bloco recebido: ", bloco['transacoes'])
+        # print("Ultimo bloco registrado: ", self.transacoes[-1])
+
         # Validação básica
         if bloco.index != ultimo.index + 1:
+            print( "Index do bloco errado" )
+            print(bloco.index)
+            print(ultimo.index)
             return False
         if bloco.previous_hash != ultimo.hash:
+            print( "HASHES PARA VALIDAÇÃO" )
+            print(bloco.previous_hash)
+            print(ultimo.hash)
             return False
         if not bloco.hash.startswith('0' * self.dificuldade):
+            print("Quantidade de 0s erradas.")
             return False
         
         self.cadeia.append(bloco)

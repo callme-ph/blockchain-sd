@@ -1,20 +1,11 @@
-FROM python:3.11-slim
+# Dificuldade de Proof of Work
+# 2 = ~1M tentativas/bloco (rápido, ~144 blocos/minuto)
+# 3 = ~8M tentativas/bloco (8x mais lento)
+# 4 = ~64M tentativas/bloco (muito lento)
+DIFICULDADE=4
 
-WORKDIR /app
+# Broker Kafka (não alterar se rodando no Docker)
+KAFKA_BROKER=kafka:9092
 
-# Instala dependências do sistema
-RUN apt-get update && apt-get install -y \
-    gcc \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copia arquivo de dependências
-COPY requirements.txt .
-
-# Instala dependências Python
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copia código fonte
-COPY . .
-
-# Comando padrão (pode ser sobrescrito)
-CMD ["python", "rede_central_nft.py"]
+# URL da Rede Central (não alterar se rodando no Docker)
+REDE_CENTRAL_URL=http://rede-central:5000
